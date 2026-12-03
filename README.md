@@ -1,43 +1,74 @@
-# Astro Starter Kit: Minimal
+# Miga & Brasa — Atlas Gastronómico
 
-```sh
-npm create astro@latest -- --template minimal
+Aplicación web editorial construida con **Astro** y **Tailwind CSS v4** que consume la API pública [TheMealDB](https://www.themealdb.com/) para explorar recetas internacionales interconectadas por categoría, región e ingredientes.
+
+## Características principales
+
+- **Arquitectura modular en Astro:** Layout reutilizable (`BaseLayout`), componentes desacoplados (`Header`, `Footer`, `MealCard`, `EmptyState`) y generación estática/dinámica de rutas.
+- **Vistas dinámicas interconectadas:**
+  - `/` — Portada editorial con receta destacada, métricas en vivo, categorías y cocinas del mundo.
+  - `/recetas` — Catálogo completo con buscador y filtros combinados por categoría y región en tiempo real.
+  - `/recetas/[id]` — Ficha de detalle dinámico con ingredientes, preparación paso a paso, enlaces cruzados y recetas relacionadas.
+  - `/categorias` y `/categorias/[slug]` — Explorador y filtrado dinámico por categoría culinaria.
+  - `/regiones` y `/regiones/[slug]` — Explorador y filtrado dinámico por cocina regional.
+  - `/acerca` — Documentación técnica del proyecto.
+- **Tailwind CSS v4 nativo:** Configurado con `@tailwindcss/vite`, `@import "tailwindcss";` y tokens de diseño en `@theme`.
+- **Diseño Mobile-First:** Responsive para móvil (`360px`), tablet (`768px`) y escritorio (`1440px+`), con menú móvil accesible y manejo de estados vacíos y errores de API.
+
+## Requisitos previos
+
+- Node.js 20 o superior
+- npm 10 o superior
+
+## Instalación y ejecución local
+
+```bash
+# 1. Clonar el repositorio
+git clone <URL_DEL_REPOSITORIO>
+cd pagina-api
+
+# 2. Instalar dependencias
+npm install
+
+# 3. Levantar servidor de desarrollo
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+La aplicación quedará disponible en `http://localhost:4321`.
 
-## 🚀 Project Structure
+## Comandos disponibles
 
-Inside of your Astro project, you'll see the following folders and files:
+| Comando           | Acción                                          |
+| :---------------- | :---------------------------------------------- |
+| `npm run dev`     | Inicia el servidor local de desarrollo          |
+| `npm run build`   | Compila el sitio para producción en `./dist/`   |
+| `npm run preview` | Previsualiza localmente la compilación de `dist`|
+
+## Estructura del proyecto
 
 ```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+src/
+├── components/
+│   ├── EmptyState.astro
+│   ├── Footer.astro
+│   ├── Header.astro
+│   └── MealCard.astro
+├── layouts/
+│   └── BaseLayout.astro
+├── lib/
+│   └── mealdb.ts
+├── pages/
+│   ├── index.astro
+│   ├── acerca.astro
+│   ├── recetas/
+│   │   ├── index.astro
+│   │   └── [id].astro
+│   ├── categorias/
+│   │   ├── index.astro
+│   │   └── [slug].astro
+│   └── regiones/
+│       ├── index.astro
+│       └── [slug].astro
+└── styles/
+    └── global.css
 ```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).

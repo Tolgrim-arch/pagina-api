@@ -1,0 +1,43 @@
+<footer class="mt-20 border-t border-border bg-surface-muted/60">
+  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="grid gap-8 md:grid-cols-3">
+      <div>
+        <p class="font-display text-xl font-semibold text-ink">Miga &amp; Brasa</p>
+        <p class="mt-2 max-w-xs text-sm leading-relaxed text-ink-muted">
+          Archivo editorial de recetas internacionales conectado en vivo a la API pública TheMealDB.
+        </p>
+      </div>
+
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-widest text-ink-muted">Explorar</p>
+        <ul class="mt-3 space-y-2 text-sm">
+          <li><a href="/recetas" class="text-ink-muted hover:text-accent transition-colors">Catálogo de recetas</a></li>
+          <li><a href="/categorias" class="text-ink-muted hover:text-accent transition-colors">Categorías</a></li>
+          <li><a href="/regiones" class="text-ink-muted hover:text-accent transition-colors">Cocinas del mundo</a></li>
+          <li><a href="/acerca" class="text-ink-muted hover:text-accent transition-colors">Sobre el proyecto</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-widest text-ink-muted">Tecnología</p>
+        <p class="mt-3 text-sm leading-relaxed text-ink-muted">
+          Construido con <strong class="font-medium text-ink">Astro</strong> y
+          <strong class="font-medium text-ink">Tailwind CSS v4</strong>. Datos provistos por
+          <a
+            href="https://www.themealdb.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="underline decoration-accent/50 underline-offset-4 hover:text-accent"
+          >
+            TheMealDB API
+          </a>.
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-10 border-t border-border pt-6 text-xs text-ink-muted flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+      <p>&copy; {new Date().getFullYear()} Miga &amp; Brasa. Proyecto académico.</p>
+      <p>Diseño editorial responsive · Astro + Tailwind v4</p>
+    </div>
+  </div>
+</footer>

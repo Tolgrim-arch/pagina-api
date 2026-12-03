@@ -1,0 +1,45 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  actionHref?: string;
+  actionLabel?: string;
+  variant?: 'empty' | 'error';
+}
+
+const {
+  title,
+  description,
+  actionHref = '/recetas',
+  actionLabel = 'Explorar catálogo',
+  variant = 'empty',
+} = Astro.props;
+---
+
+<div
+  role={variant === 'error' ? 'alert' : 'status'}
+  class:list={[
+    'rounded-2xl border p-8 text-center sm:p-12',
+    variant === 'error'
+      ? 'border-accent/40 bg-accent-soft/40'
+      : 'border-border bg-surface',
+  ]}
+>
+  <p class="text-xs font-semibold uppercase tracking-widest text-accent">
+    {variant === 'error' ? 'Error de carga' : 'Sin resultados'}
+  </p>
+  <h2 class="mt-2 font-display text-2xl font-semibold text-ink">{title}</h2>
+  <p class="mx-auto mt-2 max-w-md text-sm leading-relaxed text-ink-muted">{description}</p>
+  {
+    actionHref && (
+      <div class="mt-6">
+        <a
+          href={actionHref}
+          class="inline-flex items-center rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-canvas transition-colors hover:bg-accent"
+        >
+          {actionLabel}
+        </a>
+      </div>
+    )
+  }
+</div>

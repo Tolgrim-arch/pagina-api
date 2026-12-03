@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import MealCard from '../../components/MealCard.astro';
+import EmptyState from '../../components/EmptyState.astro';
+import { getCategories, getAllMeals, slugify, type Category } from '../../lib/mealdb';
+
+export async function getStaticPaths() {
+  const { data: categories } = await getCategories();
+  return categories.map((category) => ({
+    params: { slug: category.slug },
+    props: { category },
+  }));
+}
+
+interface Props {
+  category: Category;
+}
+
+const { category } = Astro.props;
+const { data: allMeals } = await getAllMeals();
+const meals = allMeals.filter((m) => slugify(m.category) === category.slug);
+---
+
+<BaseLayout title={`Categoría: ${category.name}`} description={category.description}>
+  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <nav aria-label="Ruta de navegación" class="flex items-center gap-2 text-xs text-ink-muted">
+      <a href="/" class="hover:text-accent">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <a href="/categorias" class="hover:text-accent">Categorías</a>
+      <span aria-hidden="true">/</span>
+      <span class="font-medium text-ink">{category.name}</span>
+    </nav>
+
+    <div class="mt-6 flex flex-col gap-6 rounded-3xl border border-border bg-surface p-6 sm:flex-row sm:items-center sm:p-8">
+      <img
+        src={category.thumb}
+        alt={category.name}
+        class="h-24 w-36 shrink-0 rounded-2xl bg-surface-muted object-cover"
+      />
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-widest text-accent">
+          Categoría · {meals.length} {meals.length === 1 ? 'receta' : 'recetas'}
+        </p>
+        <h1 class="mt-1 font-display text-3xl font-semibold text-ink sm:text-4xl">
+          {category.name}
+        </h1>
+        <p class="mt-2 max-w-3xl text-sm leading-relaxed text-ink-muted">
+          {category.description}
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-10">
+      {
+        meals.length > 0 ? (
+          <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {meals.map((meal) => <MealCard meal={meal} />)}
+          </div>
+        ) : (
+          <EmptyState
+            title={`Aún no hay recetas cargadas en ${category.name}`}
+            description="Puedes explorar el catálogo completo o navegar hacia otra categoría disponible."
+            actionHref="/categorias"
+            actionLabel="Ver otras categorías"
+          />
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>

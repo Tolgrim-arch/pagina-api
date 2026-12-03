@@ -1,0 +1,167 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import MealCard from '../../components/MealCard.astro';
+import { getAllMeals, getRelatedMeals, slugify, type Meal } from '../../lib/mealdb';
+
+export async function getStaticPaths() {
+  const { data: meals } = await getAllMeals();
+  return meals.map((meal) => ({
+    params: { id: meal.id },
+    props: { meal },
+  }));
+}
+
+interface Props {
+  meal: Meal;
+}
+
+const { meal } = Astro.props;
+const related = await getRelatedMeals(meal, 3);
+const categorySlug = slugify(meal.category);
+const areaSlug = slugify(meal.area);
+
+const steps = meal.instructions
+  .split(/\r?\n/)
+  .map((line) => line.trim())
+  .filter(Boolean);
+---
+
+<BaseLayout title={meal.name} description={`Receta de ${meal.name} (${meal.category} · ${meal.area}).`}>
+  <article class="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+    <nav aria-label="Ruta de navegación" class="flex flex-wrap items-center gap-2 text-xs text-ink-muted">
+      <a href="/" class="hover:text-accent">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <a href="/recetas" class="hover:text-accent">Recetas</a>
+      <span aria-hidden="true">/</span>
+      <a href={`/categorias/${categorySlug}`} class="hover:text-accent">{meal.category}</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-ink font-medium">{meal.name}</span>
+    </nav>
+
+    <div class="mt-6 grid gap-10 lg:grid-cols-12 lg:items-start">
+      <div class="lg:col-span-6">
+        <div class="overflow-hidden rounded-3xl border border-border bg-surface-muted">
+          <img src={meal.thumb} alt={meal.name} class="aspect-4/3 w-full object-cover" />
+        </div>
+
+        <div class="mt-4 flex flex-wrap gap-2">
+          <a
+            href={`/categorias/${categorySlug}`}
+            class="rounded-full bg-accent-soft px-3.5 py-1.5 text-xs font-semibold text-accent transition-colors hover:bg-accent hover:text-canvas"
+          >
+            Categoría: {meal.category}
+          </a>
+          <a
+            href={`/regiones/${areaSlug}`}
+            class="rounded-full bg-surface-muted px-3.5 py-1.5 text-xs font-semibold text-ink transition-colors hover:bg-ink hover:text-canvas"
+          >
+            Cocina: {meal.area}
+          </a>
+          {
+            meal.tags.map((tag) => (
+              <span class="rounded-full border border-border bg-surface px-3 py-1.5 text-xs text-ink-muted">
+                #{tag}
+              </span>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="lg:col-span-6">
+        <h1 class="font-display text-3xl font-semibold leading-tight text-ink sm:text-5xl">
+          {meal.name}
+        </h1>
+
+        <div class="mt-6 rounded-2xl border border-border bg-surface p-6">
+          <h2 class="font-display text-xl font-semibold text-ink">
+            Ingredientes ({meal.ingredients.length})
+          </h2>
+          <ul class="mt-4 divide-y divide-border text-sm">
+            {
+              meal.ingredients.map((item) => (
+                <li class="flex items-center justify-between gap-4 py-2.5">
+                  <span class="font-medium text-ink">{item.name}</span>
+                  <span class="text-ink-muted text-right">{item.measure || 'Al gusto'}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="mt-6 flex flex-wrap gap-3">
+          {
+            meal.youtube && (
+              <a
+                href={meal.youtube}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-canvas transition-colors hover:bg-accent-hover"
+              >
+                Ver video en YouTube &nearr;
+              </a>
+            )
+          }
+          {
+            meal.source && (
+              <a
+                href={meal.source}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center rounded-full border border-border bg-surface px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-ink"
+              >
+                Fuente original &nearr;
+              </a>
+            )
+          }
+        </div>
+      </div>
+    </div>
+
+    <section class="mt-12 rounded-3xl border border-border bg-surface p-6 sm:p-10">
+      <h2 class="font-display text-2xl font-semibold text-ink">Preparación</h2>
+      {
+        steps.length > 0 ? (
+          <ol class="mt-6 space-y-4">
+            {steps.map((step, index) => (
+              <li class="flex gap-4">
+                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-surface-muted text-xs font-bold text-ink">
+                  {index + 1}
+                </span>
+                <p class="text-sm leading-relaxed text-ink-muted sm:text-base">{step}</p>
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <p class="mt-4 text-sm text-ink-muted">No hay instrucciones detalladas disponibles.</p>
+        )
+      }
+    </section>
+
+    {
+      related.length > 0 && (
+        <section class="mt-16">
+          <div class="flex items-end justify-between gap-4">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-widest text-accent">
+                Sigue explorando
+              </p>
+              <h2 class="mt-1 font-display text-2xl font-semibold text-ink sm:text-3xl">
+                Recetas relacionadas
+              </h2>
+            </div>
+            <a
+              href={`/categorias/${categorySlug}`}
+              class="text-sm font-semibold text-ink hover:text-accent transition-colors"
+            >
+              Más de {meal.category} &rarr;
+            </a>
+          </div>
+
+          <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {related.map((item) => <MealCard meal={item} />)}
+          </div>
+        </section>
+      )
+    }
+  </article>
+</BaseLayout>

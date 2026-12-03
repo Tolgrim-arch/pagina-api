@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import MealCard from '../../components/MealCard.astro';
+import EmptyState from '../../components/EmptyState.astro';
+import { getAreas, getAllMeals, slugify, type Area } from '../../lib/mealdb';
+
+export async function getStaticPaths() {
+  const { data: areas } = await getAreas();
+  return areas.map((area) => ({
+    params: { slug: area.slug },
+    props: { area },
+  }));
+}
+
+interface Props {
+  area: Area;
+}
+
+const { area } = Astro.props;
+const { data: allMeals } = await getAllMeals();
+const meals = allMeals.filter((m) => slugify(m.area) === area.slug);
+---
+
+<BaseLayout title={`Cocina ${area.name}`} description={`Recetas tradicionales de la cocina ${area.name}.`}>
+  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <nav aria-label="Ruta de navegación" class="flex items-center gap-2 text-xs text-ink-muted">
+      <a href="/" class="hover:text-accent">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <a href="/regiones" class="hover:text-accent">Regiones</a>
+      <span aria-hidden="true">/</span>
+      <span class="font-medium text-ink">{area.name}</span>
+    </nav>
+
+    <div class="mt-6 max-w-2xl">
+      <p class="text-xs font-semibold uppercase tracking-widest text-accent">
+        Cocina regional · {meals.length} {meals.length === 1 ? 'receta' : 'recetas'}
+      </p>
+      <h1 class="mt-2 font-display text-4xl font-semibold tracking-tight text-ink sm:text-5xl">
+        Cocina {area.name}
+      </h1>
+      <p class="mt-3 text-base text-ink-muted">
+        Platos y preparaciones asociadas a la tradición culinaria {area.name}.
+      </p>
+    </div>
+
+    <div class="mt-10">
+      {
+        meals.length > 0 ? (
+          <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {meals.map((meal) => <MealCard meal={meal} />)}
+          </div>
+        ) : (
+          <EmptyState
+            title={`Sin recetas disponibles para ${area.name} en esta selección`}
+            description="Explora otras cocinas del mundo o regresa al catálogo general."
+            actionHref="/regiones"
+            actionLabel="Ver todas las regiones"
+          />
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>

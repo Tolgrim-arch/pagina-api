@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Acerca del Proyecto"
+  description="Arquitectura técnica, fuentes de datos y decisiones de diseño de Miga & Brasa."
+>
+  <section class="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8">
+    <p class="text-xs font-semibold uppercase tracking-widest text-accent">Documentación</p>
+    <h1 class="mt-2 font-display text-4xl font-semibold tracking-tight text-ink sm:text-5xl">
+      Sobre Miga &amp; Brasa
+    </h1>
+    <p class="mt-4 text-base leading-relaxed text-ink-muted sm:text-lg">
+      Miga &amp; Brasa es una aplicación web editorial construida con <strong>Astro</strong> y
+      <strong>Tailwind CSS v4</strong> que consume la API pública <strong>TheMealDB</strong> para
+      explorar recetas internacionales interconectadas por categoría, región e ingredientes.
+    </p>
+
+    <div class="mt-10 grid gap-6 sm:grid-cols-2">
+      <div class="rounded-2xl border border-border bg-surface p-6">
+        <h2 class="font-display text-xl font-semibold text-ink">Arquitectura en Astro</h2>
+        <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+          Utiliza un layout base reutilizable, componentes modulares y generación de rutas estáticas
+          y dinámicas (<code class="rounded bg-surface-muted px-1.5 py-0.5 text-xs">/recetas/[id]</code>,
+          <code class="rounded bg-surface-muted px-1.5 py-0.5 text-xs">/categorias/[slug]</code> y
+          <code class="rounded bg-surface-muted px-1.5 py-0.5 text-xs">/regiones/[slug]</code>).
+        </p>
+      </div>
+
+      <div class="rounded-2xl border border-border bg-surface p-6">
+        <h2 class="font-display text-xl font-semibold text-ink">Tailwind CSS v4</h2>
+        <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+          Configurado de forma nativa con <code class="rounded bg-surface-muted px-1.5 py-0.5 text-xs">@tailwindcss/vite</code>,
+          directiva <code class="rounded bg-surface-muted px-1.5 py-0.5 text-xs">@import "tailwindcss";</code> y
+          tokens semánticos definidos en <code class="rounded bg-surface-muted px-1.5 py-0.5 text-xs">@theme</code>.
+        </p>
+      </div>
+
+      <div class="rounded-2xl border border-border bg-surface p-6">
+        <h2 class="font-display text-xl font-semibold text-ink">Interconexión de datos</h2>
+        <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+          Desde cualquier receta puedes saltar a su categoría, a su cocina regional o a recetas
+          relacionadas. Incluye búsqueda y filtrado combinado en el catálogo con manejo de estados vacíos.
+        </p>
+      </div>
+
+      <div class="rounded-2xl border border-border bg-surface p-6">
+        <h2 class="font-display text-xl font-semibold text-ink">Diseño Mobile-First</h2>
+        <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+          Adaptado desde pantallas de 360px hasta monitores de escritorio (1440px+), con menú móvil
+          accesible, contraste verificado y sin desbordamiento horizontal.
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-10 flex flex-wrap gap-3">
+      <a
+        href="/recetas"
+        class="inline-flex items-center rounded-full bg-ink px-6 py-3 text-sm font-semibold text-canvas transition-colors hover:bg-accent"
+      >
+        Ir al catálogo
+      </a>
+      <a
+        href="https://www.themealdb.com/api.php"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center rounded-full border border-border bg-surface px-6 py-3 text-sm font-semibold text-ink transition-colors hover:border-ink"
+      >
+        Documentación de TheMealDB &nearr;
+      </a>
+    </div>
+  </section>
+</BaseLayout>

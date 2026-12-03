@@ -194,11 +194,17 @@ export async function getAreas(): Promise<ApiResult<Area[]>> {
 
   try {
     const res = await fetchJson<{ meals: { strArea: string }[] | null }>('/list.php?a=list');
-    const areas = (res.meals ?? [])
-      .map((a) => a.strArea?.trim())
-      .filter((name): name is string => Boolean(name && name !== 'Unknown'))
-      .map((name) => ({ name, slug: slugify(name) }))
-      .sort((a, b) => a.name.localeCompare(b.name));
+    const seen = new Set<string>();
+    const areas: Area[] = [];
+    for (const item of res.meals ?? []) {
+      const name = item.strArea?.trim();
+      if (!name || name === 'Unknown') continue;
+      const slug = slugify(name);
+      if (!slug || seen.has(slug)) continue;
+      seen.add(slug);
+      areas.push({ name, slug });
+    }
+    areas.sort((a, b) => a.name.localeCompare(b.name));
     cachedAreas = areas;
     return { data: areas, error: null };
   } catch {

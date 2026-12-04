@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import MealCard from '../components/MealCard.astro';
 import EmptyState from '../components/EmptyState.astro';
 import { getAllMeals, getCategories, getAreas, slugify } from '../lib/mealdb';
+import { withBase } from '../lib/url';
 
 const [{ data: meals, error: mealsError }, { data: categories }, { data: areas }] =
   await Promise.all([getAllMeals(), getCategories(), getAreas()]);
@@ -30,13 +31,13 @@ const topAreas = areas.slice(0, 12);
 
         <div class="mt-8 flex flex-wrap gap-3">
           <a
-            href="/recetas"
+            href={withBase('/recetas')}
             class="inline-flex items-center rounded-full bg-ink px-6 py-3 text-sm font-semibold text-canvas transition-colors hover:bg-accent"
           >
             Explorar catálogo ({meals.length})
           </a>
           <a
-            href="/categorias"
+            href={withBase('/categorias')}
             class="inline-flex items-center rounded-full border border-border bg-surface px-6 py-3 text-sm font-semibold text-ink transition-colors hover:border-ink"
           >
             Ver categorías
@@ -63,7 +64,7 @@ const topAreas = areas.slice(0, 12);
         featured && (
           <div class="lg:col-span-5">
             <a
-              href={`/recetas/${featured.id}`}
+              href={withBase(`/recetas/${featured.id}`)}
               class="group block overflow-hidden rounded-3xl border border-border bg-surface shadow-sm transition-all duration-300 hover:shadow-xl"
             >
               <div class="relative aspect-4/3 overflow-hidden bg-surface-muted">
@@ -98,7 +99,7 @@ const topAreas = areas.slice(0, 12);
         <p class="text-xs font-semibold uppercase tracking-widest text-accent">Selección editorial</p>
         <h2 class="mt-1 font-display text-3xl font-semibold text-ink">Recetas para empezar</h2>
       </div>
-      <a href="/recetas" class="text-sm font-semibold text-ink hover:text-accent transition-colors">
+      <a href={withBase('/recetas')} class="text-sm font-semibold text-ink hover:text-accent transition-colors">
         Ver todo el catálogo &rarr;
       </a>
     </div>
@@ -123,7 +124,7 @@ const topAreas = areas.slice(0, 12);
           <p class="text-xs font-semibold uppercase tracking-widest text-accent">Por disciplina</p>
           <h2 class="mt-1 font-display text-3xl font-semibold text-ink">Categorías principales</h2>
         </div>
-        <a href="/categorias" class="text-sm font-semibold text-ink hover:text-accent transition-colors">
+        <a href={withBase('/categorias')} class="text-sm font-semibold text-ink hover:text-accent transition-colors">
           Todas las categorías &rarr;
         </a>
       </div>
@@ -132,7 +133,7 @@ const topAreas = areas.slice(0, 12);
         {
           topCategories.map((cat) => (
             <a
-              href={`/categorias/${cat.slug}`}
+              href={withBase(`/categorias/${cat.slug}`)}
               class="group flex items-center gap-4 rounded-2xl border border-border bg-surface p-4 transition-all hover:border-ink/30 hover:shadow-md"
             >
               <img
@@ -160,7 +161,7 @@ const topAreas = areas.slice(0, 12);
         <p class="text-xs font-semibold uppercase tracking-widest text-accent">Geografía del sabor</p>
         <h2 class="mt-1 font-display text-3xl font-semibold text-ink">Cocinas del mundo</h2>
       </div>
-      <a href="/regiones" class="text-sm font-semibold text-ink hover:text-accent transition-colors">
+      <a href={withBase('/regiones')} class="text-sm font-semibold text-ink hover:text-accent transition-colors">
         Explorar todas las regiones &rarr;
       </a>
     </div>
@@ -169,7 +170,7 @@ const topAreas = areas.slice(0, 12);
       {
         topAreas.map((area) => (
           <a
-            href={`/regiones/${slugify(area.name)}`}
+            href={withBase(`/regiones/${slugify(area.name)}`)}
             class="rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-accent hover:bg-accent hover:text-canvas"
           >
             {area.name}

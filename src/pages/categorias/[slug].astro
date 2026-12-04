@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import MealCard from '../../components/MealCard.astro';
 import EmptyState from '../../components/EmptyState.astro';
 import { getCategories, getAllMeals, slugify, type Category } from '../../lib/mealdb';
+import { withBase } from '../../lib/url';
 
 export async function getStaticPaths() {
   const { data: categories } = await getCategories();
@@ -24,9 +25,9 @@ const meals = allMeals.filter((m) => slugify(m.category) === category.slug);
 <BaseLayout title={`Categoría: ${category.name}`} description={category.description}>
   <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
     <nav aria-label="Ruta de navegación" class="flex items-center gap-2 text-xs text-ink-muted">
-      <a href="/" class="hover:text-accent">Inicio</a>
+      <a href={withBase('/')} class="hover:text-accent">Inicio</a>
       <span aria-hidden="true">/</span>
-      <a href="/categorias" class="hover:text-accent">Categorías</a>
+      <a href={withBase('/categorias')} class="hover:text-accent">Categorías</a>
       <span aria-hidden="true">/</span>
       <span class="font-medium text-ink">{category.name}</span>
     </nav>

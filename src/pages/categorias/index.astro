@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import EmptyState from '../../components/EmptyState.astro';
 import { getCategories, getAllMeals, slugify } from '../../lib/mealdb';
+import { withBase } from '../../lib/url';
 
 const [{ data: categories, error }, { data: meals }] = await Promise.all([
   getCategories(),
@@ -38,7 +39,7 @@ for (const meal of meals) {
             const count = counts.get(cat.slug) ?? 0;
             return (
               <a
-                href={`/categorias/${cat.slug}`}
+                href={withBase(`/categorias/${cat.slug}`)}
                 class="group flex flex-col overflow-hidden rounded-2xl border border-border bg-surface p-6 transition-all duration-300 hover:-translate-y-1 hover:border-ink/25 hover:shadow-lg"
               >
                 <div class="flex items-center justify-between gap-4">

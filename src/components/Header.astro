@@ -1,24 +1,28 @@
 ---
+import { withBase } from '../lib/url';
+
 const navItems = [
-  { href: '/', label: 'Inicio' },
-  { href: '/recetas', label: 'Recetas' },
-  { href: '/categorias', label: 'Categorías' },
-  { href: '/regiones', label: 'Regiones' },
-  { href: '/acerca', label: 'Acerca' },
+  { href: withBase('/'), label: 'Inicio' },
+  { href: withBase('/recetas'), label: 'Recetas' },
+  { href: withBase('/categorias'), label: 'Categorías' },
+  { href: withBase('/regiones'), label: 'Regiones' },
+  { href: withBase('/acerca'), label: 'Acerca' },
 ];
 
-const currentPath = Astro.url.pathname;
+const homeHref = withBase('/');
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 
 function isActive(href: string): boolean {
-  if (href === '/') return currentPath === '/';
-  return currentPath === href || currentPath.startsWith(`${href}/`);
+  const normalized = href.replace(/\/$/, '') || '/';
+  if (normalized === homeHref.replace(/\/$/, '')) return currentPath === normalized;
+  return currentPath === normalized || currentPath.startsWith(`${normalized}/`);
 }
 ---
 
 <header class="sticky top-0 z-40 border-b border-border bg-canvas/90 backdrop-blur-md">
   <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
     <a
-      href="/"
+      href={homeHref}
       class="group flex items-baseline gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
     >
       <span class="font-display text-2xl font-semibold tracking-tight text-ink transition-colors group-hover:text-accent">

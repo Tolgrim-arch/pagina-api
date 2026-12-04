@@ -1,4 +1,6 @@
 ---
+import { withBase } from '../lib/url';
+
 interface Props {
   title: string;
   description: string;
@@ -14,6 +16,8 @@ const {
   actionLabel = 'Explorar catálogo',
   variant = 'empty',
 } = Astro.props;
+
+const resolvedHref = actionHref ? withBase(actionHref) : undefined;
 ---
 
 <div
@@ -31,10 +35,10 @@ const {
   <h2 class="mt-2 font-display text-2xl font-semibold text-ink">{title}</h2>
   <p class="mx-auto mt-2 max-w-md text-sm leading-relaxed text-ink-muted">{description}</p>
   {
-    actionHref && (
+    resolvedHref && (
       <div class="mt-6">
         <a
-          href={actionHref}
+          href={resolvedHref}
           class="inline-flex items-center rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-canvas transition-colors hover:bg-accent"
         >
           {actionLabel}

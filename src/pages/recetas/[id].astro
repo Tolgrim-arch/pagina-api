@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import MealCard from '../../components/MealCard.astro';
 import { getAllMeals, getRelatedMeals, slugify, type Meal } from '../../lib/mealdb';
+import { withBase } from '../../lib/url';
 
 export async function getStaticPaths() {
   const { data: meals } = await getAllMeals();
@@ -29,11 +30,11 @@ const steps = meal.instructions
 <BaseLayout title={meal.name} description={`Receta de ${meal.name} (${meal.category} · ${meal.area}).`}>
   <article class="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
     <nav aria-label="Ruta de navegación" class="flex flex-wrap items-center gap-2 text-xs text-ink-muted">
-      <a href="/" class="hover:text-accent">Inicio</a>
+      <a href={withBase('/')} class="hover:text-accent">Inicio</a>
       <span aria-hidden="true">/</span>
-      <a href="/recetas" class="hover:text-accent">Recetas</a>
+      <a href={withBase('/recetas')} class="hover:text-accent">Recetas</a>
       <span aria-hidden="true">/</span>
-      <a href={`/categorias/${categorySlug}`} class="hover:text-accent">{meal.category}</a>
+      <a href={withBase(`/categorias/${categorySlug}`)} class="hover:text-accent">{meal.category}</a>
       <span aria-hidden="true">/</span>
       <span class="text-ink font-medium">{meal.name}</span>
     </nav>
@@ -46,13 +47,13 @@ const steps = meal.instructions
 
         <div class="mt-4 flex flex-wrap gap-2">
           <a
-            href={`/categorias/${categorySlug}`}
+            href={withBase(`/categorias/${categorySlug}`)}
             class="rounded-full bg-accent-soft px-3.5 py-1.5 text-xs font-semibold text-accent transition-colors hover:bg-accent hover:text-canvas"
           >
             Categoría: {meal.category}
           </a>
           <a
-            href={`/regiones/${areaSlug}`}
+            href={withBase(`/regiones/${areaSlug}`)}
             class="rounded-full bg-surface-muted px-3.5 py-1.5 text-xs font-semibold text-ink transition-colors hover:bg-ink hover:text-canvas"
           >
             Cocina: {meal.area}
@@ -150,7 +151,7 @@ const steps = meal.instructions
               </h2>
             </div>
             <a
-              href={`/categorias/${categorySlug}`}
+              href={withBase(`/categorias/${categorySlug}`)}
               class="text-sm font-semibold text-ink hover:text-accent transition-colors"
             >
               Más de {meal.category} &rarr;

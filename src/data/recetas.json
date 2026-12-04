@@ -1,0 +1,267 @@
+{
+  "categories": [
+    {
+      "id": "1",
+      "name": "Carnes y Brasas",
+      "slug": "carnes-y-brasas",
+      "thumb": "https://www.themealdb.com/images/category/beef.png",
+      "description": "Cortes a la parrilla, estofados lentos y preparaciones tradicionales de cocción prolongada."
+    },
+    {
+      "id": "2",
+      "name": "Aves",
+      "slug": "aves",
+      "thumb": "https://www.themealdb.com/images/category/chicken.png",
+      "description": "Recetas con pollo y aves marinadas, horneadas o salteadas con especias."
+    },
+    {
+      "id": "3",
+      "name": "Pastas y Masas",
+      "slug": "pastas-y-masas",
+      "thumb": "https://www.themealdb.com/images/category/pasta.png",
+      "description": "Pastas frescas, horneadas y masas rellenas de tradición mediterránea y americana."
+    },
+    {
+      "id": "4",
+      "name": "Mariscos y Pescados",
+      "slug": "mariscos-y-pescados",
+      "thumb": "https://www.themealdb.com/images/category/seafood.png",
+      "description": "Platos costeros frescos, ceviches, caldos marinos y pescados a la plancha."
+    },
+    {
+      "id": "5",
+      "name": "Vegetariano",
+      "slug": "vegetariano",
+      "thumb": "https://www.themealdb.com/images/category/vegetarian.png",
+      "description": "Cocina basada en vegetales de temporada, legumbres, granos y quesos artesanales."
+    },
+    {
+      "id": "6",
+      "name": "Postres",
+      "slug": "postres",
+      "thumb": "https://www.themealdb.com/images/category/dessert.png",
+      "description": "Repostería clásica, tartas horneadas y dulces tradicionales de sobremesa."
+    }
+  ],
+  "meals": [
+    {
+      "id": "101",
+      "name": "Asado de Tira a la Brasa",
+      "category": "Carnes y Brasas",
+      "area": "Argentina",
+      "thumb": "https://www.themealdb.com/images/media/meals/svprys1511176755.jpg",
+      "tags": ["Parrilla", "Tradicional", "Brasas"],
+      "youtube": null,
+      "source": null,
+      "instructions": "Enciende el carbón o la leña y espera a que las brasas estén blancas y parejas.\nSala el asado de tira por ambos lados con sal gruesa justo antes de llevarlo a la parrilla.\nColoca la carne con el hueso hacia abajo a fuego medio-lento durante 45 minutos.\nVoltea la pieza cuando los jugos suban a la superficie y cocina 25 minutos más hasta dorar.\nRetira del fuego, deja reposar 5 minutos sobre tabla de madera y sirve acompañado de chimichurri.",
+      "ingredients": [
+        { "name": "Asado de tira", "measure": "1.2 kg" },
+        { "name": "Sal gruesa", "measure": "Al gusto" },
+        { "name": "Pimienta negra", "measure": "1 cdta" },
+        { "name": "Chimichurri", "measure": "1 taza" }
+      ]
+    },
+    {
+      "id": "102",
+      "name": "Lomo Saltado Peruano",
+      "category": "Carnes y Brasas",
+      "area": "Peruana",
+      "thumb": "https://www.themealdb.com/images/media/meals/1520084413.jpg",
+      "tags": ["Wok", "Salteado", "Clásico"],
+      "youtube": null,
+      "source": null,
+      "instructions": "Corta el lomo de res en tiras gruesas y salpimienta.\nCalienta un wok o sartén amplio a fuego máximo con aceite vegetal hasta que humee ligeramente.\nSella la carne en tandas rápidas sin amontonar para que no suelte agua y reserva.\nSaltea la cebolla morada en gajos, el tomate y el ají amarillo por 2 minutos.\nIncorpora la carne, agrega salsa de soya y vinagre tinto, mezcla con cilantro picado y sirve con papas fritas y arroz blanco.",
+      "ingredients": [
+        { "name": "Lomo de res", "measure": "600 g" },
+        { "name": "Cebolla morada", "measure": "2 unidades" },
+        { "name": "Tomate maduro", "measure": "2 unidades" },
+        { "name": "Ají amarillo", "measure": "1 unidad" },
+        { "name": "Salsa de soya", "measure": "3 cdas" },
+        { "name": "Vinagre tinto", "measure": "2 cdas" },
+        { "name": "Papas fritas", "measure": "300 g" }
+      ]
+    },
+    {
+      "id": "103",
+      "name": "Pollo al Curry con Leche de Coco",
+      "category": "Aves",
+      "area": "India",
+      "thumb": "https://www.themealdb.com/images/media/meals/wyxwsp1486979827.jpg",
+      "tags": ["Especias", "Aromático", "Cremoso"],
+      "youtube": null,
+      "source": null,
+      "instructions": "Sofríe la cebolla picada en aceite neutro hasta que esté transparente.\nAgrega ajo, jengibre rallado, curry en polvo, cúrcuma y comino; tuesta 1 minuto.\nIncorpora los cubos de pechuga o muslo de pollo y sella por todos sus lados.\nVierte el tomate triturado y la leche de coco, baja el fuego y cocina 20 minutos.\nRectifica la sal, decora con cilantro fresco y acompaña con arroz basmati.",
+      "ingredients": [
+        { "name": "Pollo en cubos", "measure": "700 g" },
+        { "name": "Leche de coco", "measure": "400 ml" },
+        { "name": "Cebolla", "measure": "1 grande" },
+        { "name": "Ajo y jengibre", "measure": "2 cdas" },
+        { "name": "Curry en polvo", "measure": "2 cdas" },
+        { "name": "Cúrcuma", "measure": "1 cdta" }
+      ]
+    },
+    {
+      "id": "104",
+      "name": "Tacos de Pollo al Pastor",
+      "category": "Aves",
+      "area": "Mexicana",
+      "thumb": "https://www.themealdb.com/images/media/meals/qtuwxu1468233098.jpg",
+      "tags": ["Callejero", "Cítrico", "Picante"],
+      "youtube": null,
+      "source": null,
+      "instructions": "Licúa el achiote, jugo de naranja, vinagre, ajo, orégano y chile guajillo hidratado.\nMarina las láminas de pollo en esta mezcla durante al menos 1 hora.\nCocina el pollo en sartén bien caliente hasta que dore y caramelice en los bordes.\nPica el pollo en trozos pequeños y calienta las tortillas de maíz en comal.\nSirve con piña asada, cebolla blanca, cilantro fresco y limón.",
+      "ingredients": [
+        { "name": "Contramuslos de pollo", "measure": "650 g" },
+        { "name": "Pasta de achiote", "measure": "2 cdas" },
+        { "name": "Jugo de naranja", "measure": "1/2 taza" },
+        { "name": "Tortillas de maíz", "measure": "12 unidades" },
+        { "name": "Piña en cubos", "measure": "1 taza" },
+        { "name": "Cilantro y cebolla", "measure": "Al gusto" }
+      ]
+    },
+    {
+      "id": "105",
+      "name": "Lasaña Boloñesa Artesanal",
+      "category": "Pastas y Masas",
+      "area": "Italiana",
+      "thumb": "https://www.themealdb.com/images/media/meals/wtsvxx1511296896.jpg",
+      "tags": ["Horno", "Familiar", "Gratinado"],
+      "youtube": null,
+      "source": null,
+      "instructions": "Prepara un sofrito lento de cebolla, zanahoria y apio en aceite de oliva.\nAñade carne molida de res, dora bien y desglasa con vino tinto.\nIncorpora tomate triturado y cocina a fuego bajo durante 45 minutos.\nPrepara una salsa bechamel suave con mantequilla, harina, leche y nuez moscada.\nArma capas alternadas de láminas de pasta, boloñesa, bechamel y queso parmesano; hornea 35 minutos a 180 °C.",
+      "ingredients": [
+        { "name": "Láminas de lasaña", "measure": "12 unidades" },
+        { "name": "Carne molida", "measure": "500 g" },
+        { "name": "Tomate triturado", "measure": "700 g" },
+        { "name": "Leche entera", "measure": "600 ml" },
+        { "name": "Queso parmesano", "measure": "150 g" },
+        { "name": "Mantequilla y harina", "measure": "50 g c/u" }
+      ]
+    },
+    {
+      "id": "106",
+      "name": "Espaguetis a la Carbonara",
+      "category": "Pastas y Masas",
+      "area": "Italiana",
+      "thumb": "https://www.themealdb.com/images/media/meals/llcbn01574260722.jpg",
+      "tags": ["Rápido", "Romano", "Cremoso"],
+      "youtube": null,
+      "source": null,
+      "instructions": "Cuece los espaguetis en abundante agua con sal hasta que estén al dente.\nMientras tanto, dora el guanciale o panceta en sartén sin aceite extra hasta que quede crujiente.\nBate las yemas de huevo con queso pecorino rallado y abundante pimienta negra recién molida.\nPasa la pasta a la sartén fuera del fuego con un poco de agua de cocción.\nAgrega la mezcla de yemas y remueve enérgicamente para emulsionar una salsa cremosa sin cuajar el huevo.",
+      "ingredients": [
+        { "name": "Espaguetis", "measure": "400 g" },
+        { "name": "Guanciale o panceta", "measure": "150 g" },
+        { "name": "Yemas de huevo", "measure": "4 unidades" },
+        { "name": "Queso pecorino", "measure": "80 g" },
+        { "name": "Pimienta negra", "measure": "Al gusto" }
+      ]
+    },
+    {
+      "id": "107",
+      "name": "Ceviche Clásico de Pescado",
+      "category": "Mariscos y Pescados",
+      "area": "Peruana",
+      "thumb": "https://www.themealdb.com/images/media/meals/1520081754.jpg",
+      "tags": ["Fresco", "Cítrico", "Sin cocción"],
+      "youtube": null,
+      "source": null,
+      "instructions": "Corta el filete de pescado blanco bien frío en cubos parejos de 2 cm.\nColoca el pescado en un bol frío con sal y ají limo picado.\nExprime los limones al momento sobre el pescado y mezcla suavemente.\nAgrega cebolla morada en pluma fina lavada y cilantro picado.\nDeja reposar 3 minutos y sirve de inmediato con camote glaseado y choclo cocido.",
+      "ingredients": [
+        { "name": "Pescado blanco fresco", "measure": "500 g" },
+        { "name": "Limones sutiles", "measure": "8 unidades" },
+        { "name": "Cebolla morada", "measure": "1 unidad" },
+        { "name": "Ají limo", "measure": "1 unidad" },
+        { "name": "Camote y choclo", "measure": "1 taza c/u" }
+      ]
+    },
+    {
+      "id": "108",
+      "name": "Salmón Glaseado con Teriyaki",
+      "category": "Mariscos y Pescados",
+      "area": "Japonesa",
+      "thumb": "https://www.themealdb.com/images/media/meals/xxyupu1468262513.jpg",
+      "tags": ["Saludable", "Umami", "Plancha"],
+      "youtube": null,
+      "source": null,
+      "instructions": "Seca los filetes de salmón con papel absorbente y salpimienta ligeramente.\nMezcla salsa de soya, mirin, azúcar moreno y jengibre rallado en un recipiente.\nSella el salmón en sartén caliente con la piel hacia abajo durante 4 minutos.\nVoltea el salmón, vierte la salsa teriyaki y deja reducir 2 minutos hasta glasear.\nSirve con sésamo tostado, cebollín picado y arroz al vapor.",
+      "ingredients": [
+        { "name": "Filetes de salmón", "measure": "2 unidades" },
+        { "name": "Salsa de soya", "measure": "3 cdas" },
+        { "name": "Mirin", "measure": "2 cdas" },
+        { "name": "Azúcar moreno", "measure": "1 cda" },
+        { "name": "Sésamo tostado", "measure": "1 cdta" }
+      ]
+    },
+    {
+      "id": "109",
+      "name": "Ratatouille Provenzal",
+      "category": "Vegetariano",
+      "area": "Francesa",
+      "thumb": "https://www.themealdb.com/images/media/meals/wrpwuu1511786491.jpg",
+      "tags": ["Vegetal", "Horno", "Mediterráneo"],
+      "youtube": null,
+      "source": null,
+      "instructions": "Prepara una base de salsa de tomate casera con ajo, cebolla y tomillo en una fuente para horno.\nCorta berenjena, calabacín, pimiento y tomate en rodajas finas del mismo grosor.\nDispón las rodajas intercaladas en espiral sobre la salsa.\nRocía con aceite de oliva virgen extra, sal, pimienta y hierbas provenzales.\nCubre con papel vegetal y hornea 45 minutos a 180 °C hasta que los vegetales estén tiernos.",
+      "ingredients": [
+        { "name": "Berenjena", "measure": "1 unidad" },
+        { "name": "Calabacín", "measure": "2 unidades" },
+        { "name": "Tomates pera", "measure": "4 unidades" },
+        { "name": "Pimiento rojo", "measure": "1 unidad" },
+        { "name": "Aceite de oliva", "measure": "4 cdas" }
+      ]
+    },
+    {
+      "id": "110",
+      "name": "Shakshuka de Tomate y Especias",
+      "category": "Vegetariano",
+      "area": "Mediterránea",
+      "thumb": "https://www.themealdb.com/images/media/meals/g373701551450225.jpg",
+      "tags": ["Brunch", "Sartén", "Especiado"],
+      "youtube": null,
+      "source": null,
+      "instructions": "Sofríe cebolla y pimiento rojo en aceite de oliva hasta ablandar.\nAgrega ajo, comino, pimentón dulce y una pizca de cayena.\nIncorpora tomate triturado y cocina 12 minutos hasta obtener una salsa espesa.\nHaz huecos en la salsa con una cuchara y casca los huevos en cada espacio.\nTapa la sartén 5 minutos hasta que las claras cuajen y la yema quede cremosa; sirve con pan rústico.",
+      "ingredients": [
+        { "name": "Huevos", "measure": "4 unidades" },
+        { "name": "Tomate triturado", "measure": "500 g" },
+        { "name": "Pimiento rojo", "measure": "1 unidad" },
+        { "name": "Comino y pimentón", "measure": "1 cdta c/u" },
+        { "name": "Pan rústico", "measure": "Para acompañar" }
+      ]
+    },
+    {
+      "id": "111",
+      "name": "Tarta Tatin de Manzana",
+      "category": "Postres",
+      "area": "Francesa",
+      "thumb": "https://www.themealdb.com/images/media/meals/wxywrq1468235067.jpg",
+      "tags": ["Caramelo", "Horno", "Clásico"],
+      "youtube": null,
+      "source": null,
+      "instructions": "Derrite mantequilla con azúcar en una sartén apta para horno hasta formar un caramelo ámbar.\nColoca los cuartos de manzana pelados bien apretados sobre el caramelo.\nCocina a fuego medio 15 minutos hasta que las manzanas suelten jugo y se caramelicen.\nCubre con un disco de masa quebrada o hojaldre metiendo los bordes hacia adentro.\nHornea 25 minutos a 190 °C, deja templar 5 minutos y desmolda volteando sobre un plato.",
+      "ingredients": [
+        { "name": "Manzanas verdes", "measure": "6 unidades" },
+        { "name": "Masa hojaldre", "measure": "1 lámina" },
+        { "name": "Azúcar", "measure": "120 g" },
+        { "name": "Mantequilla", "measure": "70 g" }
+      ]
+    },
+    {
+      "id": "112",
+      "name": "Tiramisú Clásico",
+      "category": "Postres",
+      "area": "Italiana",
+      "thumb": "https://www.themealdb.com/images/media/meals/rwuyqx1511383174.jpg",
+      "tags": ["Café", "Frío", "Sin horno"],
+      "youtube": null,
+      "source": null,
+      "instructions": "Prepara café espresso fuerte y déjalo enfriar por completo en un plato hondo.\nBate las yemas con azúcar hasta blanquear e incorpora el queso mascarpone con movimientos envolventes.\nMonta la crema de leche aparte e intégrala suavemente a la mezcla anterior.\nSumerge brevemente las galletas de champaña en el café y forma una base en la fuente.\nAlterna capas de crema y galletas, refrigera al menos 4 horas y espolvorea cacao amargo antes de servir.",
+      "ingredients": [
+        { "name": "Queso mascarpone", "measure": "500 g" },
+        { "name": "Galletas de champaña", "measure": "24 unidades" },
+        { "name": "Café espresso", "measure": "1 taza" },
+        { "name": "Yemas de huevo", "measure": "4 unidades" },
+        { "name": "Cacao amargo", "measure": "2 cdas" }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # Miga & Brasa — Atlas Gastronómico
 
+[![Ver Demo en Vivo](https://img.shields.io/badge/VER_WEB_EN_VIVO-GitHub_Pages-c2410c?style=for-the-badge&logo=githubpages&logoColor=white)](https://tolgrim-arch.github.io/pagina-api/)
+
 Aplicación web editorial construida con **Astro** y **Tailwind CSS v4** que consume la API pública [TheMealDB](https://www.themealdb.com/) para explorar recetas internacionales interconectadas por categoría, región e ingredientes.
 
 ## Características principales
